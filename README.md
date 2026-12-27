@@ -16,7 +16,7 @@
 
 [Релизы / Releases](https://github.com/vkat5698/Liqvessa/releases) · [Обратная связь / Issues](https://github.com/vkat5698/Liqvessa/issues) · [Русский](#русский) · [English](#english)
 
-<img src="assets/prism.png" alt="Liqvessa Prism — original application artwork" width="100%">
+<img src="assets/prism.png" alt="Liqvessa Prism — artwork inspired by the live application background" width="100%">
 </div>
 
 ---
