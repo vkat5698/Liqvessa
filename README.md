@@ -14,10 +14,43 @@
 
 [![Download Liqvessa](https://img.shields.io/badge/Download-Liqvessa%200.8.51-7856D8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vkat5698/Liqvessa/releases/download/v0.8.51/Liqvessa-0.8.51-x64-Setup.exe)
 
-[Релизы / Releases](https://github.com/vkat5698/Liqvessa/releases) · [Обратная связь / Issues](https://github.com/vkat5698/Liqvessa/issues) · [Русский](#русский) · [English](#english)
+[Релизы / Releases](https://github.com/vkat5698/Liqvessa/releases) · [Обратная связь / Issues](https://github.com/vkat5698/Liqvessa/issues) · [Галерея / Gallery](#галерея--gallery) · [Русский](#русский) · [English](#english)
 
 <img src="assets/prism.png" alt="Liqvessa Prism — artwork inspired by the live application background" width="100%">
 </div>
+
+---
+
+
+## Галерея / Gallery
+
+Примеры оформления Windows 11 на основе снимков Liqvessa 0.8.51. Изображения переработаны для презентации: личные данные заменены, фон и отдельные визуальные детали реконструированы для наглядной демонстрации прозрачности. Это иллюстрации по реальным снимкам, а не точные скриншоты или измерения прозрачности.
+
+*Windows 11 styling examples based on Liqvessa 0.8.51 screenshots. Retouched presentation illustrations: personal details are replaced and background/UI details reconstructed to make transparency visible. They are not literal screenshots or measurements of opacity.*
+
+### Проводник / File Explorer
+
+![Liqvessa — File Explorer glass styling, retouched reference](assets/gallery/explorer.png)
+
+Прозрачная системная подложка и цветовая тонировка. / Transparent backdrop and color tint.
+
+### Меню «Пуск» / Start menu
+
+![Liqvessa — Start menu styling, retouched reference](assets/gallery/start.png)
+
+Стеклянный фон с независимым управлением прозрачностью и радиусом. / Glass backdrop with independent transparency and radius settings.
+
+### Контекстное меню / Context menu
+
+![Liqvessa — modern context menu styling, retouched reference](assets/gallery/context-menu.png)
+
+Тонированное оформление современного меню правой кнопки. / Tinted modern right-click menu.
+
+### Панель задач / Taskbar
+
+![Liqvessa — taskbar styling, retouched reference](assets/gallery/taskbar.png)
+
+Прозрачность фона системной панели без изменения её расположения. / Taskbar background transparency without changing its position.
 
 ---
 
