@@ -1,0 +1,17 @@
+/artifacts/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cso
+*.pdb
+*.log
+*.dmp
+*.exe
+*.dll
+*.pfx
+*.key
+*.pem
+.env
+.env.*

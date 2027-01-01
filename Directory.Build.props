@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <Deterministic>true</Deterministic>
+    <Product>Liqvessa</Product>
+    <Company>Liqvessa</Company>
+    <Title>Liqvessa</Title>
+    <AssemblyTitle>Liqvessa</AssemblyTitle>
+    <Description>Liqvessa — Clear / Regular glass for Windows 11</Description>
+    <Version>0.8.52</Version>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,345 @@
+<Window x:Class="Liqvessa.Studio.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:Liqvessa.Studio.Controls" Title="Liqvessa Atelier">
+  <Grid x:Name="Root">
+    <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition x:Name="RailWidth" Width="232"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border x:Name="AtelierPaper" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="{ThemeResource MainWashBrush}" IsHitTestVisible="False"/>
+    <Grid Grid.RowSpan="2" Grid.ColumnSpan="2" IsHitTestVisible="False" x:Name="PrismBackdrop">
+      <Border x:Name="PrismImage" RenderTransformOrigin="0.5,0.5" AutomationProperties.AccessibilityView="Raw">
+        <Border.Background><ImageBrush ImageSource="ms-appx:///Assets/Prism.png" Stretch="UniformToFill" AlignmentX="Right"/></Border.Background>
+        <Border.RenderTransform><CompositeTransform x:Name="PrismPose"/></Border.RenderTransform>
+        <canvas:CanvasControl xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml" x:Name="PrismSurface" Draw="DrawPrism" CreateResources="LoadPrism"/>
+      </Border>
+      <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{ThemeResource VeilColor}" Offset="0.08"/><GradientStop Color="{ThemeResource MistColor}" Offset="0.45"/><GradientStop Color="#00090C20" Offset="0.86"/>
+      </LinearGradientBrush></Border.Background></Border>
+      <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{ThemeResource MistColor}" Offset="0"/><GradientStop Color="#00090C20" Offset="0.24"/><GradientStop Color="{ThemeResource MistColor}" Offset="0.58"/><GradientStop Color="{ThemeResource VeilColor}" Offset="1"/>
+      </LinearGradientBrush></Border.Background></Border>
+    </Grid>
+    <controls:LiveGlassView x:Name="LiveView" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
+    <Border Grid.RowSpan="2" Background="{ThemeResource RailBrush}" BorderBrush="{ThemeResource BorderBrushAtelier}" BorderThickness="0,0,1,0"/>
+    <Grid x:Name="TitleRegion" Grid.ColumnSpan="2" Margin="18,0,145,0">
+      <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <Image Source="ms-appx:///Assets/Liqvessa.png" Width="30" Height="30" AutomationProperties.AccessibilityView="Raw"/>
+        <TextBlock x:Name="BrandLabel" Text="Liqvessa" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <TextBlock x:Name="VersionLabel" Foreground="{ThemeResource MutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="2,4,0,0"/>
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="1">
+      <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="NavRail" Margin="10,16,10,12" Spacing="5">
+
+          <Button Command="{Binding NavigateCommand}" CommandParameter="all" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[EnableAll]}" ToolTipService.ToolTip="{Binding Labels[EnableAll]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE945;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[EnableAll]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+
+          <Button Command="{Binding NavigateCommand}" CommandParameter="material" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[Material]}" ToolTipService.ToolTip="{Binding Labels[Material]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE790;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[Material]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+
+          <Button Command="{Binding NavigateCommand}" CommandParameter="glass" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[LiquidGlass]}" ToolTipService.ToolTip="{Binding Labels[LiquidGlass]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE7F4;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[LiquidGlass]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+          <Border Height="1" Background="{ThemeResource BorderBrushAtelier}" Margin="10,12"/>
+          <Button Command="{Binding NavigateCommand}" CommandParameter="windows" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[Windows]}" ToolTipService.ToolTip="{Binding Labels[Windows]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE737;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[Windows]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+
+          <Button Command="{Binding NavigateCommand}" CommandParameter="start" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[Start]}" ToolTipService.ToolTip="{Binding Labels[Start]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE80F;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[Start]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+
+          <Button Command="{Binding NavigateCommand}" CommandParameter="taskbar" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[Taskbar]}" ToolTipService.ToolTip="{Binding Labels[Taskbar]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE7F8;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[Taskbar]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+
+          <Button Command="{Binding NavigateCommand}" CommandParameter="menus" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[ContextMenu]}" ToolTipService.ToolTip="{Binding Labels[ContextMenu]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE8FD;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[ContextMenu]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+          <Border Height="1" Background="{ThemeResource BorderBrushAtelier}" Margin="10,12"/>
+          <Button Command="{Binding NavigateCommand}" CommandParameter="recovery" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[Recovery]}" ToolTipService.ToolTip="{Binding Labels[Recovery]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE777;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[Recovery]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+
+          <Button x:Name="StudioSettingsButton" Command="{Binding NavigateCommand}" CommandParameter="settings" Style="{StaticResource AtelierNavStyle}" AutomationProperties.Name="{Binding Labels[StudioSettings]}" ToolTipService.ToolTip="{Binding Labels[StudioSettings]}">
+            <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE713;" FontSize="17" Foreground="{ThemeResource GoldBrush}"/><TextBlock Text="{Binding Labels[StudioSettings]}" VerticalAlignment="Center"/></StackPanel>
+          </Button>
+        </StackPanel>
+      </ScrollViewer>
+      <Button Grid.Row="1" Content="RU / EN" Command="{Binding LanguageCommand}" HorizontalAlignment="Center" Margin="0,8,0,18" Padding="6,7" FontSize="12" Background="Transparent" BorderThickness="0"/>
+    </Grid>
+    <ScrollViewer x:Name="ContentScroller" Grid.Row="1" Grid.Column="1" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel x:Name="AtelierContent" Margin="32,10,32,28" Spacing="18" MaxWidth="1250">
+        <StackPanel Spacing="5">
+          <TextBlock Text="{Binding PageTitle}" FontFamily="Segoe UI Variable Display" FontSize="32" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding PageDescription}" Visibility="{Binding DescriptionVisibility}" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" MaxWidth="740" HorizontalAlignment="Left"/>
+        </StackPanel>
+          <InfoBar x:Name="OperationErrorNotice" Visibility="{Binding OperationErrorVisibility}" IsOpen="{Binding HasOperationError,Mode=TwoWay}" Severity="Error" IsClosable="True" Title="{Binding OperationErrorTitle}" Message="{Binding OperationErrorHint}">
+            <InfoBar.Content><Expander Header="{Binding OperationErrorDetails}" HorizontalAlignment="Stretch"><TextBlock Text="{Binding OperationError}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/></Expander></InfoBar.Content>
+          </InfoBar>
+
+          <Border x:Name="StudioSettingsCard" Style="{StaticResource CardStyle}" Padding="22" Visibility="{Binding StudioSettingsVisibility}" MaxWidth="720" HorizontalAlignment="Left">
+            <StackPanel Spacing="12">
+
+              <TextBlock Text="{Binding Labels[AppearanceHeading]}" FontFamily="Segoe UI Variable Display" FontSize="25" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding Labels[AppearanceHint]}" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap"/>
+              <ComboBox x:Name="StudioThemePicker" Header="{Binding Labels[AppearanceTheme]}" AutomationProperties.Name="{Binding Labels[AppearanceTheme]}" SelectionChanged="OnStudioThemeChanged" MinWidth="180" HorizontalAlignment="Left" UseSystemFocusVisuals="True"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding StudioSettingsVisibility}" Padding="22">
+            <StackPanel Spacing="12">
+              <TextBlock Text="{Binding Labels[PrismTitle]}" FontSize="21" FontWeight="SemiBold"/>
+              <Slider x:Name="MotionSpeed" Header="{Binding Labels[PrismSpeed]}" Minimum="0" Maximum="200" StepFrequency="5" Value="100"/>
+              <Slider x:Name="MotionIntensity" Header="{Binding Labels[PrismIntensity]}" Minimum="0" Maximum="100" StepFrequency="5" Value="100"/>
+              <ToggleSwitch x:Name="MotionAuto" Header="{Binding Labels[PrismAuto]}" IsOn="True" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="RuntimeStatusCard" Style="{StaticResource CardStyle}" Visibility="{Binding StudioSettingsVisibility}">
+            <StackPanel Spacing="12">
+              <TextBlock Text="{Binding HealthCardTitle}" FontSize="16" FontWeight="SemiBold"/>
+              <Grid ColumnSpacing="24"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <StackPanel Spacing="6"><TextBlock Text="{Binding AgentHealthTitle}" FontWeight="SemiBold" Foreground="{ThemeResource GoldBrush}" TextWrapping="Wrap"/><TextBlock Text="{Binding AgentHealthDetail}" TextWrapping="Wrap" FontSize="12"/></StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="{Binding MaterialHealthSummary}" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding CaptureHealthSummary}" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource MutedBrush}"/></StackPanel>
+                <StackPanel Grid.Column="2" Spacing="6"><TextBlock Text="{Binding StartupSummary}" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding HealthCheckedSummary}" FontSize="12" Foreground="{ThemeResource MutedBrush}"/></StackPanel>
+              </Grid>
+              <Grid RowSpacing="10" ColumnSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Button Content="{Binding RefreshHealthLabel}" Command="{Binding RefreshHealthCommand}" HorizontalAlignment="Stretch"/><Button Grid.Column="1" Content="{Binding StartAgentLabel}" Command="{Binding StartAgentCommand}" HorizontalAlignment="Stretch"/><Button x:Name="SafeModeButton" Grid.Row="1" Content="{Binding SafeModeLabel}" Command="{Binding SafeModeCommand}" HorizontalAlignment="Stretch"/><Button Grid.Row="1" Grid.Column="1" Content="{Binding CaptureCompatibleLabel}" Command="{Binding ScreenshotCommand}" HorizontalAlignment="Stretch"/></Grid>
+            </StackPanel>
+          </Border>
+          <Grid x:Name="AtelierStageLayout" ColumnSpacing="17" RowSpacing="14" Visibility="{Binding GlassVisibility}">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="AtelierRightColumn" Width="270"/></Grid.ColumnDefinitions>
+            <StackPanel Spacing="18">
+              <controls:LiquidGlassView x:Name="GlassView" Height="485" />
+              <Border x:Name="AtelierContrastPreview" Style="{StaticResource CardStyle}" Visibility="Collapsed" Padding="20">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="{Binding Labels[Preview]}" FontSize="20" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Labels[AppearanceContrastPreview]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+                </StackPanel>
+              </Border>
+              <Border Background="Transparent" Padding="4,0"><StackPanel Spacing="8"><TextBlock Text="{Binding Labels[GlassScope]}" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap"/><Button Content="{Binding Labels[CenterGlass]}" Click="OnCenterGlass"/></StackPanel></Border>
+            </StackPanel>
+            <Border x:Name="AtelierInspector" Grid.Column="1" Style="{StaticResource CardStyle}" Padding="15" VerticalAlignment="Top"><StackPanel Spacing="10">
+              <TextBlock Text="02 / MATERIAL" Style="{StaticResource LabelStyle}"/>
+              <TextBlock Text="{Binding Labels[GlassMaterial]}" FontFamily="Segoe UI Variable Display" FontSize="22" FontWeight="SemiBold"/>
+              <ToggleSwitch Header="{Binding Labels[GlassEnabled]}" IsOn="{Binding GlassEnabled,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+              <ComboBox Header="{Binding Labels[GlassScene]}" ItemsSource="{Binding GlassScenes}" SelectedIndex="{Binding GlassScene,Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+              <Slider Header="{Binding Labels[GlassRefraction]}" Minimum="0" Maximum="120" StepFrequency="1" Value="{Binding GlassRefraction,Mode=TwoWay}"/>
+              <Slider Header="{Binding Labels[GlassBlur]}" Minimum="0" Maximum="24" StepFrequency="0.5" Value="{Binding GlassBlur,Mode=TwoWay}"/>
+              <TextBlock Text="{Binding Labels[GlassImmediate]}" Foreground="{ThemeResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel></Border>
+          </Grid>
+
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding GlassVisibility}">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{Binding Labels[GlassFinishSettings]}" Style="{StaticResource LabelStyle}"/>
+              <Slider Header="{Binding Labels[GlassTint]}" Minimum="0" Maximum="75" StepFrequency="1" Value="{Binding GlassTint,Mode=TwoWay}"/>
+              <Slider Header="{Binding Labels[GlassShine]}" Minimum="0" Maximum="100" StepFrequency="1" Value="{Binding GlassShine,Mode=TwoWay}"/>
+              <Slider Header="{Binding Labels[GlassRadius]}" Minimum="16" Maximum="64" StepFrequency="1" Value="{Binding GlassRadius,Mode=TwoWay}"/>
+              <ToggleSwitch Header="{Binding Labels[GlassAnimation]}" IsOn="{Binding GlassAnimation,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+              <ToggleSwitch Header="{Binding Labels[DesktopAcrylic]}" IsOn="{Binding DesktopAcrylic,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+            </StackPanel>
+          </Border>
+          <StackPanel x:Name="EnableAllCard" Visibility="{Binding EnableAllVisibility}" Spacing="18">
+            <Grid MinHeight="230">
+              <StackPanel Margin="0,18" HorizontalAlignment="Left" VerticalAlignment="Center" Spacing="8" MaxWidth="345">
+                <TextBlock Text="{Binding ProfileName}" FontSize="14" Foreground="#C5C6FF" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="Liquid Glass" FontFamily="Segoe UI Variable Display" FontSize="50" Foreground="{ThemeResource PrimaryInkBrush}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Labels[EnableAllInfo]}" TextWrapping="Wrap" Foreground="{ThemeResource PrimaryInkBrush}" FontSize="14"/>
+                <StackPanel x:Name="MasterActions" Orientation="Horizontal" Spacing="10" Margin="0,9,0,0">
+                <Button x:Name="EnableAllButton" Command="{Binding ApplyAllCommand}" AutomationProperties.Name="{Binding Labels[EnableAll]}" CornerRadius="12" Background="#DDD9FF" Foreground="#171337" BorderThickness="0" Padding="19,13">
+                  <StackPanel Orientation="Horizontal" Spacing="10"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE7E8;" FontSize="16"/><TextBlock Text="{Binding Labels[EnableAll]}" FontWeight="SemiBold" FontSize="15"/></StackPanel>
+                </Button>
+                <Button x:Name="DisableAllButton" Command="{Binding RestoreCommand}" AutomationProperties.Name="{Binding Labels[DisableAll]}" CornerRadius="12" Background="{ThemeResource PanelBrush}" Foreground="{ThemeResource PrimaryInkBrush}" BorderBrush="{ThemeResource MutedBrush}" Padding="16,12">
+                  <StackPanel Orientation="Horizontal" Spacing="9"><Path Data="M 8,1 L 8,8 M 4,3 C -1,6 1,15 8,15 C 15,15 17,6 12,3" Width="16" Height="16" Stroke="{ThemeResource PrimaryInkBrush}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/><TextBlock Text="{Binding Labels[DisableAll]}" FontWeight="SemiBold" FontSize="15"/></StackPanel>
+                </Button>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE9D9;" FontSize="16" Foreground="{ThemeResource GoldBrush}"/>
+              <TextBlock Text="{Binding EnableAllStatus}" TextWrapping="Wrap" Foreground="{ThemeResource GoldBrush}"/>
+            </StackPanel>
+            <Expander Visibility="{Binding ModernVisibility}" x:Name="StylePreview" Header="{Binding Labels[StylePreview]}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <StackPanel Spacing="12">
+                <ComboBox x:Name="SamplePicker" AutomationProperties.Name="{Binding Labels[Profiles]}" ItemsSource="{Binding PresetNames}" SelectedIndex="{Binding PresetIndex,Mode=TwoWay}" MinWidth="210"/>
+                <Viewbox Stretch="Uniform" MaxHeight="255">
+                  <Grid Width="660" Height="272" CornerRadius="16">
+                    <Grid.Background><ImageBrush ImageSource="ms-appx:///Assets/Prism.png" Stretch="UniformToFill" AlignmentX="Right"/></Grid.Background>
+                    <Border Background="{Binding SampleWindow}" BorderBrush="{Binding PreviewBorder}" BorderThickness="1" CornerRadius="{Binding PreviewCorner}" Width="355" Height="175" Margin="36,20,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+                      <StackPanel Spacing="12">
+                        <Border Background="{Binding PreviewCaption}" Padding="18,9"><Grid><TextBlock Foreground="{Binding PreviewText}" Text="{Binding ProfileName}" FontWeight="SemiBold"/><TextBlock Text="—     □     ×" Foreground="{Binding PreviewText}" HorizontalAlignment="Right"/></Grid></Border>
+                        <Border Height="8" Margin="20,12,120,0" Background="{Binding PreviewText}" Opacity=".7" CornerRadius="4"/>
+                        <Border Height="8" Margin="20,0,165,0" Background="{Binding PreviewText}" Opacity=".45" CornerRadius="4"/>
+                      </StackPanel>
+                    </Border>
+                    <Border Background="{Binding SampleMenu}" Width="170" Height="126" CornerRadius="{Binding SampleMenuRadius}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,32,28,0" BorderBrush="#60FFFFFF" BorderThickness="1" Padding="16">
+                      <StackPanel Spacing="12"><TextBlock Text="{Binding Labels[ContextMenu]}" Foreground="{Binding PreviewText}" TextTrimming="CharacterEllipsis"/><Border Background="{Binding PreviewText}" Opacity=".65" Height="6" CornerRadius="3"/><Border Background="{Binding PreviewText}" Opacity=".4" Height="6" Margin="0,0,32,0" CornerRadius="3"/></StackPanel>
+                    </Border>
+                    <Border Width="218" Height="115" Margin="0,0,0,53" VerticalAlignment="Bottom" CornerRadius="{Binding SampleStartRadius}" Background="{Binding SampleStart}" BorderBrush="#70FFFFFF" BorderThickness="1" Padding="16">
+                      <StackPanel Spacing="14"><TextBlock Text="{Binding Labels[Start]}" Foreground="{Binding PreviewText}" FontWeight="SemiBold"/><TextBlock Text="▣    ◈    ◉    ▤" FontSize="24" Foreground="{Binding PreviewText}"/></StackPanel>
+                    </Border>
+                    <Border Margin="12,0,12,9" Height="36" VerticalAlignment="Bottom" Background="{Binding SampleBar}" CornerRadius="{Binding SampleBarRadius}" BorderBrush="#50FFFFFF" BorderThickness="1"><TextBlock Text="{Binding Labels[Taskbar]}" Foreground="{Binding PreviewText}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                  </Grid>
+                </Viewbox>
+                <TextBlock Text="{Binding Labels[DraftOnly]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+              </StackPanel>
+            </Expander>
+            <Grid>
+              <TextBlock Text="{Binding Labels[Surfaces]}" FontSize="21" FontWeight="SemiBold"/>
+              <TextBlock Visibility="{Binding ModernVisibility}" x:Name="ValuesLabel" Text="{Binding Labels[SurfaceValues]}" FontSize="13" Foreground="{ThemeResource MutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid x:Name="SurfaceGrid" RowSpacing="12" ColumnSpacing="12">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="SurfaceRightColumn" Width="*"/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <Button Grid.Column="0" Grid.Row="0" Command="{Binding NavigateCommand}" CommandParameter="windows" Style="{StaticResource SurfaceCard}" AutomationProperties.Name="{Binding Labels[Windows]}">
+                <Grid ColumnSpacing="14">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Background="{ThemeResource AtelierPillBrush}" Width="42" Height="42" CornerRadius="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE737;" FontSize="21" Foreground="{ThemeResource GoldBrush}"/></Border>
+                  <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Labels[Windows]}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding WindowSummary}" Foreground="{ThemeResource MutedBrush}" FontSize="13"/>
+                  </StackPanel>
+                  <FontIcon Grid.Column="2" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE76C;" FontSize="13" Foreground="{ThemeResource MutedBrush}"/>
+                </Grid>
+              </Button>
+              <Button Grid.Column="1" Grid.Row="0" Command="{Binding NavigateCommand}" CommandParameter="start" Style="{StaticResource SurfaceCard}" AutomationProperties.Name="{Binding Labels[Start]}">
+                <Grid ColumnSpacing="14">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Background="{ThemeResource AtelierPillBrush}" Width="42" Height="42" CornerRadius="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE80F;" FontSize="21" Foreground="{ThemeResource GoldBrush}"/></Border>
+                  <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Labels[Start]}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding StartSummary}" Foreground="{ThemeResource MutedBrush}" FontSize="13"/>
+                  </StackPanel>
+                  <FontIcon Grid.Column="2" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE76C;" FontSize="13" Foreground="{ThemeResource MutedBrush}"/>
+                </Grid>
+              </Button>
+              <Button Grid.Column="0" Grid.Row="1" Command="{Binding NavigateCommand}" CommandParameter="taskbar" Style="{StaticResource SurfaceCard}" AutomationProperties.Name="{Binding Labels[Taskbar]}">
+                <Grid ColumnSpacing="14">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Background="{ThemeResource AtelierPillBrush}" Width="42" Height="42" CornerRadius="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE7F8;" FontSize="21" Foreground="{ThemeResource GoldBrush}"/></Border>
+                  <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Labels[Taskbar]}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding TaskbarSummary}" Foreground="{ThemeResource MutedBrush}" FontSize="13"/>
+                  </StackPanel>
+                  <FontIcon Grid.Column="2" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE76C;" FontSize="13" Foreground="{ThemeResource MutedBrush}"/>
+                </Grid>
+              </Button>
+              <Button Grid.Column="1" Grid.Row="1" Command="{Binding NavigateCommand}" CommandParameter="menus" Style="{StaticResource SurfaceCard}" AutomationProperties.Name="{Binding Labels[ContextMenu]}">
+                <Grid ColumnSpacing="14">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Background="{ThemeResource AtelierPillBrush}" Width="42" Height="42" CornerRadius="13"><FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE8FD;" FontSize="21" Foreground="{ThemeResource GoldBrush}"/></Border>
+                  <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Labels[ContextMenu]}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding MenuSummary}" Foreground="{ThemeResource MutedBrush}" FontSize="13"/>
+                  </StackPanel>
+                  <FontIcon Grid.Column="2" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE76C;" FontSize="13" Foreground="{ThemeResource MutedBrush}"/>
+                </Grid>
+              </Button>
+            </Grid>
+          </StackPanel>
+          <Border x:Name="MaterialCard" Style="{StaticResource CardStyle}" Visibility="{Binding MaterialVisibility}"><StackPanel Spacing="18">
+            <Button Content="{Binding Labels[ApplyScopedMaterial]}" Command="{Binding ApplyMaterialCommand}" Style="{StaticResource AtelierActionStyle}" Padding="20,14"/>
+            <Button Visibility="{Binding ModernVisibility}" x:Name="SyncStyleButton" Content="{Binding SyncStyleLabel}" Command="{Binding SyncStyleCommand}"/>
+            <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding SyncStyleHint}" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource MutedBrush}"/>
+            <TextBlock Text="{Binding Labels[MaterialMode]}" FontWeight="SemiBold" Foreground="{ThemeResource GoldBrush}"/>
+            <CheckBox Visibility="{Binding ModernVisibility}" x:Name="LocalWorkConfirmation" Content="{Binding Labels[LocalWork]}" IsChecked="{Binding LocalWorkConfirmed,Mode=TwoWay}" IsEnabled="{Binding CanConfirmLocalWork}"/>
+            <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding Labels[LocalWorkWarning]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" FontSize="12"/>
+            <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding AppliedLiveStatus}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+            <Grid ColumnSpacing="24"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <ToggleSwitch Visibility="{Binding ModernVisibility}" Header="{Binding Labels[LiveMaterial]}" IsEnabled="{Binding CanUseLiveCapture}" IsOn="{Binding LiveMaterial,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+              <ComboBox Grid.Column="1" Header="{Binding Labels[MaterialMode]}" ItemsSource="{Binding MaterialModes}" SelectedIndex="{Binding MaterialModeIndex,Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+            </Grid>
+            <Expander Visibility="{Binding ModernVisibility}" Header="{Binding Labels[OpticalSettings]}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="14">
+              <Slider Header="{Binding Labels[MaterialRefraction]}" Minimum="0" Maximum="48" StepFrequency="1" Value="{Binding MaterialRefraction,Mode=TwoWay}"/>
+              <Slider Header="{Binding Labels[MaterialBlur]}" Minimum="0" Maximum="30" StepFrequency="1" Value="{Binding MaterialBlur,Mode=TwoWay}"/>
+            </StackPanel></Expander>
+            <Button Visibility="{Binding ModernVisibility}" Content="{Binding ScreenshotLabel}" IsEnabled="{Binding CanPauseAppliedLive}" Command="{Binding ScreenshotCommand}"/>
+            <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Visibility="{Binding MaterialSavedVisibility}"/>
+            <Expander Header="{Binding OperationErrorDetails}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" FontSize="12" IsTextSelectionEnabled="True"/></Expander>
+          </StackPanel></Border>
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding WindowVisibility}"><StackPanel Spacing="14">
+
+            <StackPanel x:Name="WindowActions" Orientation="Horizontal" Spacing="8"><Button Content="{Binding Labels[ApplyWindowGlass]}" Command="{Binding ApplyWindowGlassCommand}" Style="{StaticResource AtelierActionStyle}" Padding="20,14"/><Button Content="{Binding Labels[Restore]}" Command="{Binding RestoreCommand}"/><Button Content="{Binding Labels[Refresh]}" Command="{Binding StatusCommand}"/></StackPanel>
+            <TextBlock Text="{Binding WindowGlassScopeText}" TextWrapping="Wrap"/>
+            <ToggleSwitch Header="{Binding Labels[ExplorerGlass]}" IsOn="{Binding ExplorerGlass,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+            <ToggleSwitch Visibility="{Binding ModernVisibility}" Header="{Binding Labels[SystemBlur]}" IsOn="{Binding SystemBlur,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+            <ToggleSwitch Visibility="{Binding ModernVisibility}" Header="{Binding Labels[OtherWindowGlass]}" IsOn="{Binding OtherWindowGlass,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+            <TextBox Visibility="{Binding ModernVisibility}" Header="{Binding Labels[ExplorerTint]}" Text="{Binding ExplorerTint,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="7"/>
+            <Slider Header="{Binding WindowTransparencyLabel}" Minimum="0" Maximum="100" StepFrequency="1" Value="{Binding ExplorerTransparency,Mode=TwoWay}"/>
+            <TextBlock Text="{Binding ExplorerValue}" FontWeight="SemiBold"/>
+            <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding Labels[OpacityLiveHint]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+            <ComboBox Visibility="{Binding ModernVisibility}" Header="{Binding Labels[FramedWindowCorners]}" ItemsSource="{Binding CornerNames}" SelectedIndex="{Binding NativeCornerIndex,Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+            <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding WindowsCornerStatus}" TextWrapping="Wrap" Foreground="{ThemeResource GoldBrush}" FontWeight="SemiBold"/>
+            <StackPanel Spacing="14">
+              <TextBlock Text="{Binding Labels[CornerLimits]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+              <ToggleSwitch Header="{Binding Labels[CustomWindowRadius]}" IsOn="{Binding CustomWindowRadius,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+              <Slider Header="{Binding Labels[WindowsRadius]}" IsEnabled="{Binding CustomWindowRadius}" Minimum="0" Maximum="60" StepFrequency="1" Value="{Binding WindowsRadius,Mode=TwoWay}"/>
+              <TextBlock Text="{Binding WindowsRadiusValue}"/>
+            </StackPanel>
+          </StackPanel></Border>
+          <Grid x:Name="WindowWorkbench" ColumnSpacing="16" RowSpacing="14" Visibility="{Binding WindowVisibility}">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="WindowRightColumn" Width="*"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource CardStyle}">
+              <StackPanel Spacing="14">
+                <TextBlock Text="{Binding Labels[RealControls]}" FontSize="18" FontWeight="SemiBold"/>
+                <TextBox Header="{Binding Labels[Name]}" Text="{Binding ProfileName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="80"/>
+                <ToggleSwitch Header="{Binding Labels[DarkTitle]}" IsOn="{Binding DarkTitle,Mode=TwoWay}"/>
+                <ComboBox Visibility="{Binding ModernVisibility}" Header="{Binding Labels[Corners]}" ItemsSource="{Binding CornerNames}" SelectedIndex="{Binding NativeCornerIndex,Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                <Grid Visibility="{Binding ModernVisibility}" ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBox Header="{Binding Labels[Border]}" Text="{Binding BorderColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="7"/><TextBox Grid.Column="1" Header="{Binding Labels[Caption]}" Text="{Binding CaptionColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="7"/></Grid>
+                <TextBox Visibility="{Binding ModernVisibility}" Header="{Binding Labels[TextColor]}" Text="{Binding TextColor,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="7"/>
+                <ComboBox Header="{Binding Labels[Scope]}" ItemsSource="{Binding ScopeNames}" SelectedIndex="{Binding ScopeIndex,Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                <TextBox Header="{Binding Labels[Exclusions]}" Text="{Binding Exclusions,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="70"/>
+              </StackPanel>
+            </Border>
+            <StackPanel Visibility="{Binding ModernVisibility}" x:Name="WindowPreviewPanel" Grid.Column="1" Spacing="14">
+              <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="18">
+                <TextBlock Text="{Binding Labels[Preview]}" Style="{StaticResource LabelStyle}"/>
+                <Border BorderBrush="{Binding PreviewBorder}" BorderThickness="2" CornerRadius="{Binding PreviewCorner}" Background="{ThemeResource SceneWellBrush}">
+                  <StackPanel><Border Background="{Binding PreviewCaption}" CornerRadius="{Binding PreviewTopCorner}" Padding="14"><Grid><TextBlock Text="Liqvessa — example.exe" Foreground="{Binding PreviewText}" FontSize="12"/><TextBlock Text="−  □  ×" HorizontalAlignment="Right" Foreground="{Binding PreviewText}"/></Grid></Border><StackPanel Margin="22,30,22,30" Spacing="16"><TextBlock Text="{Binding Labels[Preview]}" FontSize="22" FontWeight="SemiBold" Foreground="{ThemeResource AtelierSceneTextBrush}"/><TextBlock Text="{Binding Labels[PreviewNote]}" TextWrapping="Wrap" Foreground="{ThemeResource AtelierSceneMutedBrush}"/><Border Background="{ThemeResource BorderBrushAtelier}" Height="8" CornerRadius="4"/><Border Background="{ThemeResource BorderBrushAtelier}" Height="8" CornerRadius="4" Width="160" HorizontalAlignment="Left"/></StackPanel></StackPanel>
+                </Border>
+                <Button Content="{Binding Labels[OpenNative]}" Command="{Binding PreviewCommand}" HorizontalAlignment="Stretch"/>
+              </StackPanel></Border>
+              <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="12"><TextBlock Text="{Binding Labels[Capability]}" FontWeight="SemiBold"/><TextBlock Text="{Binding Labels[WindowLimits]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/><Button Content="{Binding Labels[Apply]}" Command="{Binding ApplyCommand}" Style="{StaticResource AtelierActionStyle}" HorizontalAlignment="Stretch" Padding="16,12"/></StackPanel></Border>
+            </StackPanel>
+          </Grid>
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding ShellVisibility}">
+            <StackPanel Spacing="18"><TextBlock Text="{Binding SurfaceLimits}" TextWrapping="Wrap" MaxWidth="800" HorizontalAlignment="Left"/>
+              <TextBlock Text="{Binding ShellState}" FontWeight="SemiBold"/>
+              <TextBox Visibility="{Binding SurfaceColorVisibility}" Header="{Binding SurfaceColorLabel}" Text="{Binding ShellTint,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="7"/>
+              <Slider Header="{Binding SurfaceTransparencyLabel}" Minimum="0" Maximum="100" StepFrequency="1" Value="{Binding ShellTransparency,Mode=TwoWay}"/>
+              <TextBlock Text="{Binding ShellValue}" FontWeight="SemiBold"/>
+              <Slider Visibility="{Binding ModernVisibility}" Header="{Binding SurfaceRadiusLabel}" Minimum="0" Maximum="60" StepFrequency="1" Value="{Binding ShellRadius,Mode=TwoWay}"/>
+              <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding ShellRadiusValue}"/>
+              <TextBlock Visibility="{Binding ModernVisibility}" Text="{Binding Labels[SurfaceRadiusLimits]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+              <Button Content="{Binding ShellApplyLabel}" IsEnabled="{Binding CanApplyShellSection}" Command="{Binding ApplyShellCommand}" Style="{StaticResource AtelierActionStyle}" Padding="20,14"/>
+              <StackPanel Orientation="Horizontal" Spacing="12"><Button Content="{Binding Labels[Restore]}" Command="{Binding RestoreCommand}"/><Button Content="{Binding Labels[Refresh]}" Command="{Binding StatusCommand}"/></StackPanel>
+              <Button Content="{Binding Labels[DisableTarget]}" IsEnabled="{Binding CanApplyShellSection}" Command="{Binding DisableShellCommand}"/>
+              <Button Content="{Binding Labels[OpenSystemSettings]}" Command="{Binding SettingsCommand}" Visibility="{Binding ShellSettingsVisibility}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding RecoveryVisibility}"><StackPanel Spacing="18"><TextBlock Text="{Binding Labels[Recovery]}" FontSize="22"/><TextBlock Text="{Binding Labels[RecoveryInfo]}" TextWrapping="Wrap"/><Button x:Name="RestorePreviousButton" Content="{Binding PreviousProfileLabel}" Command="{Binding RestorePreviousCommand}" IsEnabled="{Binding CanRestorePrevious}"/><TextBlock Text="{Binding PreviousProfileHint}" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource MutedBrush}"/><Button Content="{Binding Labels[Restore]}" Command="{Binding RestoreCommand}"/><Button Content="{Binding Labels[Refresh]}" Command="{Binding StatusCommand}"/><Button Content="{Binding Labels[OpenData]}" Command="{Binding DataCommand}"/><TextBlock Text="{Binding Labels[StartupInfo]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/><Expander Header="{Binding Labels[Diagnostics]}" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" FontSize="12"/></Expander></StackPanel></Border>
+
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding GlassVisibility}"><StackPanel Spacing="12"><Button Content="{Binding Labels[OpenMaterialLab]}" Command="{Binding MaterialLabCommand}" Style="{StaticResource AtelierActionStyle}" Padding="20,14"/><TextBlock Text="{Binding Labels[MaterialLabDescription]}" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap"/></StackPanel></Border>
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding StudioSettingsVisibility}"><StackPanel Spacing="14">
+            <TextBlock Text="{Binding Labels[StartupTitle]}" FontWeight="SemiBold" Foreground="{ThemeResource GoldBrush}"/>
+            <ToggleSwitch Header="{Binding Labels[StartupToggle]}" IsEnabled="{Binding CanChangeStartup}" IsOn="{Binding StartupEnabled,Mode=TwoWay}" OnContent="{Binding Labels[On]}" OffContent="{Binding Labels[Off]}"/>
+            <TextBlock Text="{Binding StartupSummary}" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Labels[ResidentInfo]}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}"/>
+          </StackPanel></Border>
+
+          <Border Style="{StaticResource CardStyle}" Visibility="{Binding StudioWorkspaceVisibility}">
+            <Grid ColumnSpacing="20" RowSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <StackPanel Spacing="6"><TextBlock Text="{Binding Labels[Profiles]}" Style="{StaticResource LabelStyle}"/><ComboBox ItemsSource="{Binding PresetNames}" SelectedIndex="{Binding PresetIndex,Mode=TwoWay}" MinWidth="230"/></StackPanel>
+              <StackPanel x:Name="ProfileActions" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom"><Button Content="{Binding Labels[Import]}" Command="{Binding ImportCommand}"/><Button Content="{Binding Labels[Export]}" Command="{Binding ExportCommand}"/><Button Content="{Binding Labels[Save]}" Command="{Binding SaveCommand}"/></StackPanel>
+            </Grid>
+          </Border>
+          <ProgressBar IsIndeterminate="{Binding IsBusy}" Height="2" Visibility="{Binding StudioWorkspaceVisibility}"/>
+          <TextBlock Text="{Binding EditState}" TextWrapping="Wrap" Visibility="{Binding StudioWorkspaceVisibility}" Foreground="{ThemeResource MutedBrush}"/>
+
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

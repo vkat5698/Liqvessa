@@ -1,0 +1,117 @@
+<Application x:Class="Liqvessa.Studio.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries><XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/></ResourceDictionary.MergedDictionaries>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+          <Color x:Key="VeilColor">#FC090C20</Color>
+          <Color x:Key="MistColor">#B6090C20</Color>
+          <SolidColorBrush x:Key="MainWashBrush" Color="#10111B"/>
+          <SolidColorBrush x:Key="RailBrush" Color="#DA111326"/>
+          <SolidColorBrush x:Key="PanelBrush" Color="#D916182C"/>
+          <SolidColorBrush x:Key="BorderBrushAtelier" Color="#303347"/>
+          <SolidColorBrush x:Key="GoldBrush" Color="#C0B9FF"/>
+          <SolidColorBrush x:Key="MutedBrush" Color="#A8ACC6"/>
+          <SolidColorBrush x:Key="AtelierPillBrush" Color="#302D50"/>
+          <SolidColorBrush x:Key="SceneWellBrush" Color="#161936"/>
+          <SolidColorBrush x:Key="PrimaryInkBrush" Color="#F4F9F7"/>
+          <SolidColorBrush x:Key="AtelierSceneTextBrush" Color="#F1FAF6"/>
+          <SolidColorBrush x:Key="AtelierSceneMutedBrush" Color="#C9DEDB"/>
+          <SolidColorBrush x:Key="AtelierLensFrameBrush" Color="#537779"/>
+          <SolidColorBrush x:Key="AtelierLensControlsBrush" Color="#E9263D40"/>
+          <SolidColorBrush x:Key="AtelierLensLabelBrush" Color="#DAF2EE"/>
+          <SolidColorBrush x:Key="AtelierErrorBrush" Color="#412827"/>
+          <SolidColorBrush x:Key="AtelierErrorTextBrush" Color="#FFD9D3"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <Color x:Key="VeilColor">#FBF3F4FC</Color>
+          <Color x:Key="MistColor">#DDF3F4FC</Color>
+          <SolidColorBrush x:Key="MainWashBrush" Color="#F3F4FC"/>
+          <SolidColorBrush x:Key="RailBrush" Color="#EDEFFA"/>
+          <SolidColorBrush x:Key="PanelBrush" Color="#E9FFFFFF"/>
+          <SolidColorBrush x:Key="BorderBrushAtelier" Color="#DCE0F0"/>
+          <SolidColorBrush x:Key="GoldBrush" Color="#5849AA"/>
+          <SolidColorBrush x:Key="MutedBrush" Color="#565D7B"/>
+          <SolidColorBrush x:Key="AtelierPillBrush" Color="#EAE7FF"/>
+          <SolidColorBrush x:Key="SceneWellBrush" Color="#18343A"/>
+          <SolidColorBrush x:Key="PrimaryInkBrush" Color="#F9FBF7"/>
+          <SolidColorBrush x:Key="AtelierSceneTextBrush" Color="#F1FAF6"/>
+          <SolidColorBrush x:Key="AtelierSceneMutedBrush" Color="#BBD9D6"/>
+          <SolidColorBrush x:Key="AtelierLensFrameBrush" Color="#738D90"/>
+          <SolidColorBrush x:Key="AtelierLensControlsBrush" Color="#E6F2F1ED"/>
+          <SolidColorBrush x:Key="AtelierLensLabelBrush" Color="#234A4D"/>
+          <SolidColorBrush x:Key="AtelierErrorBrush" Color="#FFF1EA"/>
+          <SolidColorBrush x:Key="AtelierErrorTextBrush" Color="#572016"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <Color x:Key="VeilColor">#FC090C20</Color>
+          <Color x:Key="MistColor">#B6090C20</Color>
+          <SolidColorBrush x:Key="MainWashBrush" Color="#10111B"/>
+          <SolidColorBrush x:Key="RailBrush" Color="#DA111326"/>
+          <SolidColorBrush x:Key="PanelBrush" Color="#D916182C"/>
+          <SolidColorBrush x:Key="BorderBrushAtelier" Color="#303347"/>
+          <SolidColorBrush x:Key="GoldBrush" Color="#C0B9FF"/>
+          <SolidColorBrush x:Key="MutedBrush" Color="#A8ACC6"/>
+          <SolidColorBrush x:Key="AtelierPillBrush" Color="#302D50"/>
+          <SolidColorBrush x:Key="SceneWellBrush" Color="#161936"/>
+          <SolidColorBrush x:Key="PrimaryInkBrush" Color="#F4F9F7"/>
+          <SolidColorBrush x:Key="AtelierSceneTextBrush" Color="#F1FAF6"/>
+          <SolidColorBrush x:Key="AtelierSceneMutedBrush" Color="#C9DEDB"/>
+          <SolidColorBrush x:Key="AtelierLensFrameBrush" Color="#537779"/>
+          <SolidColorBrush x:Key="AtelierLensControlsBrush" Color="#E9263D40"/>
+          <SolidColorBrush x:Key="AtelierLensLabelBrush" Color="#DAF2EE"/>
+          <SolidColorBrush x:Key="AtelierErrorBrush" Color="#412827"/>
+          <SolidColorBrush x:Key="AtelierErrorTextBrush" Color="#FFD9D3"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+          <Color x:Key="VeilColor">#FC090C20</Color>
+          <Color x:Key="MistColor">#B6090C20</Color>
+          <SolidColorBrush x:Key="MainWashBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="RailBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="PanelBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="BorderBrushAtelier" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="GoldBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="MutedBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="AtelierPillBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="SceneWellBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="PrimaryInkBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="AtelierSceneTextBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="AtelierSceneMutedBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="AtelierLensFrameBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="AtelierLensControlsBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="AtelierLensLabelBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+          <SolidColorBrush x:Key="AtelierErrorBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+          <SolidColorBrush x:Key="AtelierErrorTextBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <Style x:Key="CardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource PanelBrush}"/><Setter Property="BorderBrush" Value="{ThemeResource BorderBrushAtelier}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="16"/><Setter Property="Padding" Value="16"/>
+      </Style>
+      <Style x:Key="LabelStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource MutedBrush}"/><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="CharacterSpacing" Value="110"/><Setter Property="TextWrapping" Value="Wrap"/>
+      </Style>
+      <Style x:Key="AtelierNavStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="MinHeight" Value="44"/>
+        <Setter Property="Padding" Value="13,9"/>
+        <Setter Property="CornerRadius" Value="11"/>
+        <Setter Property="UseSystemFocusVisuals" Value="True"/>
+      </Style>
+      <Style x:Key="SurfaceCard" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Background" Value="{ThemeResource PanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource BorderBrushAtelier}"/>
+        <Setter Property="Padding" Value="18,16"/>
+        <Setter Property="CornerRadius" Value="15"/>
+        <Setter Property="UseSystemFocusVisuals" Value="True"/>
+      </Style>
+      <Style x:Key="AtelierActionStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource AtelierPillBrush}"/><Setter Property="Foreground" Value="{ThemeResource GoldBrush}"/><Setter Property="BorderBrush" Value="{ThemeResource BorderBrushAtelier}"/><Setter Property="CornerRadius" Value="10"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="UseSystemFocusVisuals" Value="True"/>
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

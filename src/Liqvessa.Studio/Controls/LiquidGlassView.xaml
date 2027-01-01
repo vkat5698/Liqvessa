@@ -1,0 +1,19 @@
+<UserControl x:Class="Liqvessa.Studio.Controls.LiquidGlassView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml">
+  <Grid x:Name="Container" Background="{ThemeResource SceneWellBrush}" CornerRadius="21" BorderThickness="1" BorderBrush="{ThemeResource AtelierLensFrameBrush}" BackgroundSizing="OuterBorderEdge">
+    <canvas:CanvasControl x:Name="Surface" Draw="OnDraw" CreateResources="OnCreateResources" SizeChanged="OnSizeChanged"
+      PointerMoved="OnPointerMoved" PointerPressed="OnPointerPressed" PointerReleased="OnPointerReleased" PointerCanceled="OnPointerReleased"
+      AutomationProperties.Name="Liquid Glass — interactive refractive lens"/>
+    <Border x:Name="AtelierModes" Width="236" Height="46" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,19" CornerRadius="23" Background="{ThemeResource AtelierLensControlsBrush}" Visibility="Collapsed">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <ToggleButton x:Name="AtelierClear" Content="Clear" IsChecked="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="OnLensModeClick" UseSystemFocusVisuals="True" Foreground="{ThemeResource AtelierLensLabelBrush}" Background="Transparent" BorderThickness="0" CornerRadius="23"/>
+        <ToggleButton x:Name="AtelierRegular" Grid.Column="1" Content="Regular" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="OnLensModeClick" UseSystemFocusVisuals="True" Foreground="{ThemeResource AtelierLensLabelBrush}" Background="Transparent" BorderThickness="0" CornerRadius="23"/>
+      </Grid>
+    </Border>
+    <Border x:Name="ErrorPanel" Background="{ThemeResource AtelierErrorBrush}" Padding="24" Visibility="Collapsed">
+      <TextBlock x:Name="ErrorText" Foreground="{ThemeResource AtelierErrorTextBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</UserControl>

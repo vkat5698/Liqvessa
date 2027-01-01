@@ -7,7 +7,9 @@
 
 Глубокая персонализация системного интерфейса · Native Windows appearance customization
 
-![Version](https://img.shields.io/badge/version-0.8.51-8957E5?style=flat-square)
+![Installer](https://img.shields.io/badge/installer-0.8.51-8957E5?style=flat-square)
+[![Source](https://img.shields.io/badge/source-0.8.52-564EA0?style=flat-square)](BUILDING.md)
+[![License](https://img.shields.io/badge/license-MIT-187C72?style=flat-square)](LICENSE)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows)
 ![x64](https://img.shields.io/badge/architecture-x64-24292F?style=flat-square)
 ![Release downloads](https://img.shields.io/github/downloads/vkat5698/Liqvessa/total?style=flat-square&label=release%20downloads)
@@ -15,6 +17,8 @@
 [![Download Liqvessa](https://img.shields.io/badge/Download-Liqvessa%200.8.51-7856D8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vkat5698/Liqvessa/releases/download/v0.8.51/Liqvessa-0.8.51-x64-Setup.exe)
 
 [Релизы / Releases](https://github.com/vkat5698/Liqvessa/releases) · [Обратная связь / Issues](https://github.com/vkat5698/Liqvessa/issues) · [Галерея / Gallery](#галерея--gallery) · [Русский](#русский) · [English](#english)
+
+[Исходники / Source](src) · [Сборка и тесты / Build and test](BUILDING.md) · [MIT](LICENSE)
 
 <img src="assets/prism.png" alt="Liqvessa Prism — artwork inspired by the live application background" width="100%">
 </div>
@@ -55,6 +59,14 @@
 ---
 
 # Русский
+
+## Исходники 0.8.52
+
+На этой странице доступен [установщик 0.8.51 для Windows 11](https://github.com/vkat5698/Liqvessa/releases/tag/v0.8.51). Описание релиза и галерея ниже относятся к нему. Из [исходников 0.8.52](BUILDING.md) можно собрать приложение и установщик для Windows x64.
+
+В 0.8.52 есть экспериментальный режим для Windows 10 со сборки 19041. Прозрачность Проводника и классических меню затрагивает также текст и значки. Предел составляет 25% в Clear и 15% в Regular. Для панели задач и «Пуска» используется системная тонировка. Визуальная проверка на реальной Windows 10 и через AnyDesk ещё нужна.
+
+Принимаем изменения через pull request. Укажите версию Windows, затронутую поверхность, способ проверки и результат восстановления исходного оформления. Для сообщений об ошибках уберите из снимков и журналов личные данные.
 
 ## Что такое Liqvessa
 
@@ -151,6 +163,14 @@ Get-FileHash .\Liqvessa-0.8.51-x64-Setup.exe -Algorithm SHA256
 ---
 
 # English
+
+## Source 0.8.52
+
+The [0.8.51 installer for Windows 11](https://github.com/vkat5698/Liqvessa/releases/tag/v0.8.51) is the release described by the gallery and feature list. You can [build 0.8.52 from source](BUILDING.md), including the x64 installer.
+
+The 0.8.52 source includes an experimental Windows 10 mode for build 19041 and later. Explorer and classic menu transparency affects the entire window, including text and icons. It is capped at 25% in Clear and 15% in Regular. The taskbar and Start use system tinting. Visual testing on Windows 10 and over a real AnyDesk connection is still needed.
+
+Pull requests are welcome. Include the Windows build, affected surface, steps to verify your change and the result of restoring the original appearance. Remove personal data from screenshots and logs before reporting a bug.
 
 ## What is Liqvessa?
 
